@@ -52,7 +52,7 @@ a.card:hover{border-color:var(--accent)}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
   color:var(--dim);font-size:.79rem;line-height:1.6}
 @media(max-width:430px){.wrap{padding:26px 14px 60px}h1{font-size:1.45rem}.ttl .sz{display:none}}
-</style>
+.wr{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 28px}.wr td,.wr th{border:1px solid #d5dce5;padding:8px 10px;text-align:left;vertical-align:top}.wr th{background:#f3f7fc}</style>
 </head>
 <body>
 <div class="wrap">
@@ -60,11 +60,11 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
 <header>
   <div class="kicker">PROBABILITY AND STATISTICS · 2027-1 준비</div>
   <h1>확률통계 학습 자료</h1>
-  <p class="sub">Bertsekas · Tsitsiklis 2판 기준 · 정한유 교수님 · 강의자료 + 수강생 필기 + 중간 기출에서 뽑음</p>
+  <p class="sub">Bertsekas · Tsitsiklis 2판 기준 · 정한유 교수님 · 강의자료 + 수강생 필기 + 중간·기말 기출에서 뽑음</p>
 </header>
 
 <h2 class="t3"><span>통합 해설</span></h2>
-<p class="lead">고등학교 확통을 다 까먹은 사람 기준. 원문 + 해설 + 손글씨 필기 + 기출.</p>
+<p class="lead">고등학교 확통을 다 까먹은 사람 기준. 원문 + 해설 + 손글씨 필기 + 기출. 5장(극한 정리)은 강의자료에 없어 뺐다.</p>
 
 <a class="card" href="ch/ch1-full.html">
   <div class="ttl"><span class="n">Ch.1</span>표본공간과 확률<span class="sz">중간 · 39쪽</span></div>
@@ -83,12 +83,12 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
 
 <a class="card" href="ch/ch4-full.html">
   <div class="ttl"><span class="n">Ch.4</span>확률변수 심화<span class="sz">중간·기말 · 17쪽</span></div>
-  <div class="d">Y = g(X)의 PDF, 합성곱, 공분산·상관계수, <b>반복 기댓값·전체 분산 법칙</b>. 예제 전부 풀이. 부록: 요약표, 중간·기말 기출 중 4장 문제 11개, 과제 4문제</div>
+  <div class="d">Y = g(X)의 PDF, 합성곱, 공분산·상관계수, <b>반복 기댓값·전체 분산 법칙</b>. 예제 전부 풀이. 부록: 요약표, 중간·기말 기출 중 4장 문제 12개, 과제 4문제</div>
 </a>
 
 <a class="card" href="ch/ch6-full.html">
   <div class="ttl"><span class="n">Ch.6</span>베르누이·포아송 과정<span class="sz">기말 · 22쪽</span></div>
-  <div class="d">이항·기하·포아송·지수의 연결, k번째 도착(파스칼·얼랑), <b>나누기·합치기</b>, 무기억성. 예제 전부 풀이. 부록: 요약표, 기말 기출 중 6장 문제 12개, 과제 4문제</div>
+  <div class="d">이항·기하·포아송·지수의 연결, k번째 도착(파스칼·얼랑), <b>나누기·합치기</b>, 무기억성. 예제 전부 풀이. 부록: 요약표, 기말 기출 중 6장 문제 13개, 과제 4문제</div>
 </a>
 
 <a class="card" href="ch/ch7-full.html">
@@ -101,9 +101,13 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
   <div class="d">사후분포, <b>MAP·LMS·선형 LMS</b>, 가설검정과 오류 확률. 예제 전부 풀이. 부록: 요약표, 기말 기출 중 8장 문제 11개, 과제 4문제</div>
 </a>
 
+<h2 class="t3"><span>돌아다니는 기출 답안에서 틀린 것</span></h2>
+<p class="lead">다시 풀어 보니 답이 다른 것들. 근거는 각 장 부록에 있다.</p>
+<table class="wr"><tr><th>문제</th><th>답안지</th><th>맞는 답</th></tr><tr><td><a href="ch/ch1-full.html#e1">2017 중간 2번</a></td><td>n = 1에서 9가 나오는 식</td><td><b>(n²+8(n−1)²)/n⁶</b></td></tr><tr><td><a href="ch/ch2-full.html#e1">2020 중간 5번</a></td><td>6.7p</td><td><b>3.85p</b></td></tr><tr><td><a href="ch/ch3-full.html#e1">2018 중간 4번, 2024 기말 1번</a></td><td>92R/315</td><td><b>4R/15</b></td></tr><tr><td><a href="ch/ch6-full.html#e1">2018 기말 2번(b)</a></td><td>평균 15</td><td><b>평균 8</b></td></tr><tr><td><a href="ch/ch8-full.html#e1">2019 기말 4번</a></td><td>Σ1/σ²를 표준편차로 표시</td><td><b>1/√(Σ1/σ²)</b></td></tr><tr><td><a href="ch/ch7-full.html#e1">2020 기말 5번(b)</a></td><td>18/7</td><td><b>4</b></td></tr></table>
+
 <footer>
   개인 학습용 정리본이다. 강의자료의 저작권은 담당 교수님께 있다.<br>
-  검색 노출을 막아 두었으니 링크를 아는 사람만 볼 수 있다. 외부에 퍼뜨리지 말 것.
+  검색 노출을 막아 두었다. 외부에 퍼뜨리지 말 것.
 </footer>
 
 </div>
