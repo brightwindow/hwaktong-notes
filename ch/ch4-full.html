@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>확률통계 Ch.4 — 확률변수 심화 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>확률통계 Ch.4 — 확률변수 심화 · 통합 해설</h1>
+<div class="intro">4장은 짧지만(17쪽) <b>중간 마지막 문제와 기말 1~2번</b>이 여기서 나온다. 배울 것은 세 가지다. ① 확률변수를 가공한 것의 PDF ② 두 변수가 얼마나 같이 움직이는지(공분산) ③ 경우를 나눠 평균과 분산 구하기. 원문 → 해설 → 필기 순서로 풀었고, 부록에 중간·기말 기출과 과제 4문제가 있다.</div><div class="key"><b>시간이 없으면</b> 4쪽(CDF → 미분) → 8~10쪽(합성곱) → 11~13쪽 → 14쪽 → 16쪽(전체 분산 법칙) → 부록 기출 순서로 본다.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 미분 세 가지만 · PDF는 CDF를 미분해서 얻는다</a><a href="#p2">0-2 부등식 뒤집기 · 음수를 곱하거나 역수를 취하면 방향이 바뀐다</a><b class="pt">4.1 유도된 분포 (Derived Distributions)</b><a href="#s1">1쪽 · 표지</a><a href="#s2">2쪽 · Outline — 목차</a><a href="#s3">3쪽 · Chapter Overview</a><a href="#s4">4쪽 · Calculation of the PDF of a Function Y = g(X)</a><a href="#s5">5쪽 · The Linear Case Y = aX + b</a><a href="#s6">6쪽 · The Monotonic Case — 단조일 때의 공식</a><a href="#s7">7쪽 · Functions of Two Random Variables — 두 변수의 함수</a><a href="#s8">8쪽 · Sum of Independent Random Variables — Convolution</a><a href="#s9">9쪽 · 합성곱 식과 예제 4.10, 4.12</a><a href="#s10">10쪽 · Graphical Calculation of Convolutions — 그림으로 합성곱</a><b class="pt">4.2 공분산과 상관</b><a href="#s11">11쪽 · Correlation and Covariance — 상관과 공분산</a><a href="#s12">12쪽 · Correlation Coefficient — 상관계수</a><a href="#s13">13쪽 · Variance of the Sum of Random Variables — 합의 분산</a><b class="pt">4.3 조건부 기댓값과 분산</b><a href="#s14">14쪽 · Law of Iterated Expectations — 반복 기댓값 법칙</a><a href="#s15">15쪽 · The Conditional Expectation as an Estimator — 추정기로 보기</a><a href="#s16">16쪽 · Law of Total Variance — 전체 분산 법칙</a><a href="#s17">17쪽 · Thank You</a><b class="pt">부록</b><a href="#e0" class=apx>한 장 요약 · 시험 직전에 볼 것</a><a href="#e1" class=apx>기출 중 4장 문제 · 중간 2017~2026, 기말 2017~2026</a><a href="#e2" class=apx>4장 과제 4문제 · 교재 4장 연습문제</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 미분 세 가지만<small>PDF는 CDF를 미분해서 얻는다</small></h2>
+<div class="tw"><table><tr><th>함수</th><th>미분하면</th><th>예</th></tr><tr><td><span class="eq">y<sup>n</sup></span></td><td><span class="eq">ny<sup>n−1</sup></span></td><td><span class="eq">y<sup>2</sup> → 2y</span>, <span class="eq">√y → <span class="f"><i>1</i><i>2√y</i></span></span>, <span class="eq"><span class="f"><i>1</i><i>t</i></span> → −<span class="f"><i>1</i><i>t<sup>2</sup></i></span></span></td></tr><tr><td><span class="eq">e<sup>−λy</sup></span></td><td><span class="eq">−λe<sup>−λy</sup></span></td><td></td></tr><tr><td>F(안쪽)</td><td>F′(안쪽) × 안쪽의 미분</td><td><span class="eq">F(√y) → f(√y)·<span class="f"><i>1</i><i>2√y</i></span></span></td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 셋째 줄이 <b>합성함수 미분(겉미분 × 속미분)</b>이다. 4.1절의 공식은 전부 이것 하나로 나온다.</div>
+<h2 id="p2">0-2 부등식 뒤집기<small>음수를 곱하거나 역수를 취하면 방향이 바뀐다</small></h2>
+<div class="fig"><b>쉽게 말하면</b> <span class="eq">−2X ≤ 6</span> 이면 <span class="eq">X ≥ −3</span>. <span class="eq"><span class="f"><i>180</i><i>V</i></span> ≤ t</span> 이면(둘 다 양수) <span class="eq">V ≥ <span class="f"><i>180</i><i>t</i></span></span>. 4장에서 틀리는 계산의 절반은 이 방향을 안 바꿔서 생긴다.</div>
+<h2 id="s1">1쪽<small>표지</small></h2>
+<div class="row"><div class="orig">4. Further Topics on Random Variables<br>Han-You Jeong · Dept. of Electrical Engineering, PNU</div><div class="exp">4장 <b>확률변수 심화</b>.</div></div>
+<h2 id="s2">2쪽<small>Outline — 목차</small></h2>
+<div class="row"><div class="orig">4.1 Derived Distributions · 4.2 Covariance and Correlation · 4.3 Conditional Expectation and Variance Revisited</div><div class="exp">가공한 변수의 분포 → 공분산과 상관 → 조건부 기댓값과 분산 다시 보기.</div></div>
+<h2 id="s3">3쪽<small>Chapter Overview</small></h2>
+<div class="row"><div class="orig">Introduction to methods that are useful in: 1 deriving the distribution of a function of random variable(s); 2 dealing with the sum of independent random variables; 3 quantifying the degree of dependence between two random variables.<br>Introduction to a number of tools including transforms and convolutions.</div><div class="exp">① 함수의 분포 ② 독립인 변수의 합 ③ 서로 얼마나 얽혀 있는지 수치로. 도구로 합성곱(convolution)이 나온다. transforms(적률생성함수)는 이 강의자료에 실제로는 없다.</div></div>
+<h2 id="s4">4쪽<small>Calculation of the PDF of a Function Y = g(X)</small></h2>
+<div class="row"><div class="orig">We wish to calculate the PDF of a function Y = g(X) of a continuous R. V. X<br>1 Calculate the CDF F<sub>Y</sub> of Y using the formula F<sub>Y</sub>(y) = P(g(X) ≤ y) = ∫ f<sub>X</sub>(x)dx over {x | g(x) ≤ y}.<br>2 Differentiate to obtain the PDF of Y: f<sub>Y</sub>(y) = dF<sub>Y</sub>(y)/dy.</div><div class="exp"><b>두 단계 풀이법.</b> ① Y ≤ y를 X에 대한 조건으로 바꿔 확률(CDF)을 구한다. ② y로 미분한다. 공식을 다 잊어도 이것만 있으면 4.1절 문제는 전부 풀린다.</div></div>
+<div class="row"><div class="orig">Ex 4.2 John is driving from Boston to the New York area, a distance of 180 Km at a constant speed, whose value is uniformly distributed between 30 and 60 Km/h. What is the PDF of the duration of the trip?</div><div class="exp">180km를 시속 30~60(균등)으로 간다. 걸린 시간 T의 PDF는?</div></div>
+<div class="sol"><div class="solh">풀이</div>속도 PDF는 1/30. <span class="eq">T = 180/V</span> 이고 범위는 3~6시간.<br>① <span class="eq">F<sub>T</sub>(t) = P(<span class="f"><i>180</i><i>V</i></span> ≤ t) = P(V ≥ <span class="f"><i>180</i><i>t</i></span>) = <span class="f"><i>60 − 180/t</i><i>30</i></span> = 2 − <span class="f"><i>6</i><i>t</i></span></span><br>② 미분: <span class="eq">f<sub>T</sub>(t) = <span class="f"><i>6</i><i>t<sup>2</sup></i></span></span>, 3 ≤ t ≤ 6<br>확인: <span class="eq">∫<sub>3</sub><sup>6</sup><span class="f"><i>6</i><i>t<sup>2</sup></i></span>dt = 6(<span class="f"><i>1</i><i>3</i></span> − <span class="f"><i>1</i><i>6</i></span>) = 1</span></div>
+<div class="note"><b>필기</b> 위 풀이 전체와 넓이 1 확인. 빨간 글씨로 <span class="hand">f<sub>T</sub>(t) = 1/3 (3≤t≤6) (X) Why? Nonlinear!</span></div>
+<div class="fig"><b>왜 균등이 아닌가</b> 속도가 균등해도 시간은 균등이 아니다. 시속 30→31은 시간을 약 12분 줄이지만, 59→60은 3분밖에 못 줄인다. 그래서 짧은 시간 쪽에 확률이 몰린다.</div>
+<div class="row"><div class="orig">Ex 4.3 Let Y = g(X) = X<sup>2</sup>, where X is a R. V. with known PDF f<sub>X</sub>(x). What is f<sub>Y</sub>(y) in terms of f<sub>X</sub>?</div><div class="exp">Y = X²의 PDF를 f<sub>X</sub>로 나타내라.</div></div>
+<div class="sol"><div class="solh">풀이 (필기에 없음)</div>y ≥ 0일 때 <span class="eq">F<sub>Y</sub>(y) = P(X<sup>2</sup> ≤ y) = P(−√y ≤ X ≤ √y) = F<sub>X</sub>(√y) − F<sub>X</sub>(−√y)</span><br>속미분을 챙겨 미분하면<br><div class="eqb">f<sub>Y</sub>(y) = <span class="f"><i>1</i><i>2√y</i></span>(f<sub>X</sub>(√y) + f<sub>X</sub>(−√y)), y ≥ 0</div>X가 +√y여도 −√y여도 Y가 같으니 두 개가 더해진다.</div>
+<div class="note"><b>필기</b> <span class="hand">f<sub>Y</sub>(y) = f<sub>X</sub>(g(x))</span> 와 x → g(x) → 1로 이어지는 그림</div>
+<div class="only"><b>필기·자료 바로잡기</b> <b><span class="eq">f<sub>Y</sub>(y) = f<sub>X</sub>(g(x))</span> 는 틀린 식이다.</b> 위처럼 역함수(±√y)를 넣고 속미분 <span class="eq">1/(2√y)</span> 까지 곱해야 한다. 2장 12쪽에서 나온 실수와 같은 것이다.</div>
+<h2 id="s5">5쪽<small>The Linear Case Y = aX + b</small></h2>
+<div class="row"><div class="orig">Let X be a continuous R. V. with PDF f<sub>X</sub>, and let Y = aX + b, where a and b are scalars with a ≠ 0. Then, f<sub>Y</sub>(y) = (1/|a|) f<sub>X</sub>((y − b)/a).</div><div class="exp">y를 X로 되돌려((y−b)/a) 넣고, 1/|a|를 곱한다. a배로 늘어나면 폭이 넓어진 만큼 <b>높이가 1/|a|로 낮아져야</b> 넓이가 1로 유지된다.</div></div>
+<div class="sol"><div class="solh">유도</div>a &gt; 0: <span class="eq">F<sub>Y</sub>(y) = P(X ≤ <span class="f"><i>y−b</i><i>a</i></span>) = F<sub>X</sub>(<span class="f"><i>y−b</i><i>a</i></span>)</span> → 미분 → <span class="eq"><span class="f"><i>1</i><i>a</i></span>f<sub>X</sub>(<span class="f"><i>y−b</i><i>a</i></span>)</span><br>a &lt; 0: 부등호가 뒤집혀 <span class="eq">F<sub>Y</sub>(y) = P(X ≥ <span class="f"><i>y−b</i><i>a</i></span>) = 1 − F<sub>X</sub>(<span class="f"><i>y−b</i><i>a</i></span>)</span> → 미분 → <span class="eq">−<span class="f"><i>1</i><i>a</i></span>f<sub>X</sub>(⋯)</span>. −1/a가 양수이니 둘 다 1/|a|로 쓴다.</div>
+<div class="note"><b>필기</b> CDF로 유도한 과정, 그림에 <span class="hand">Low &amp; Wide!</span>, 메모 <span class="hand">＊a&gt;0, F(X ≥ (y−b)/a) / a&lt;0, F(X ≤ (y−b)/a)로 |a| 증명 가능</span></div>
+<div class="only"><b>필기·자료 바로잡기</b> 메모의 두 방향이 <b>서로 바뀌었다</b>. a &gt; 0이면 부등호가 그대로(X ≤), a &lt; 0이면 뒤집힌다(X ≥).</div>
+<div class="row"><div class="orig">Ex 4.4 Suppose X is an exponential R. V. with parameter λ. Let Y = aX + b, then find the PDF of Y.</div><div class="exp">X가 지수분포일 때 aX + b의 PDF는?</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">f<sub>Y</sub>(y) = <span class="f"><i>λ</i><i>｜a｜</i></span>e<sup>−λ(y−b)/a</sup></span>, 단 (y−b)/a ≥ 0인 곳만.<br>b = 0, a &gt; 0이면 <span class="eq"><span class="f"><i>λ</i><i>a</i></span>e<sup>−(λ/a)y</sup></span>, 즉 <b>λ/a인 지수분포</b>. 단위를 시간에서 분으로 바꿔도 지수분포라는 뜻이다. b ≠ 0이면 시작점이 밀려서 지수분포가 아니다.</div>
+<div class="note"><b>필기</b> <span class="hand">f<sub>X</sub>(ax+b) = λe<sup>−λ(ax+b)</sup></span></div>
+<div class="only"><b>필기·자료 바로잡기</b> 여기도 방향이 반대다. ax+b를 넣는 게 아니라 <b>(y−b)/a를 넣고 1/|a|를 곱한다</b>.</div>
+<h2 id="s6">6쪽<small>The Monotonic Case — 단조일 때의 공식</small></h2>
+<div class="row"><div class="orig">Let X be a continuous R. V. and suppose that its range is contained in an interval I. For the R. V. Y = g(X), function g is called strictly monotonic over the interval I, either 1 g(x) < g(x′) for all x < x′ (monotonically increasing); or 2 g(x) > g(x′) for all x < x′ (monotonically decreasing).</div><div class="exp"><b>단조(monotonic)</b> = 계속 오르기만 하거나 내리기만 함. 그러면 y 하나에 x가 하나만 대응한다.</div></div>
+<div class="row"><div class="orig">Suppose that g is strictly monotonic and that for some function h: y = g(x) if and only if x = h(y). Assume that h is differentiable, f<sub>Y</sub>(y) = f<sub>X</sub>(h(y)) |dh(y)/dy|.</div><div class="exp">h는 g의 역함수. <b>역함수를 넣고, 역함수를 미분한 것의 절댓값을 곱한다.</b> 5쪽 공식은 h(y) = (y−b)/a인 경우다.</div></div>
+<div class="row"><div class="orig">Ex 4.6 Let Y = g(X) = X<sup>2</sup>, where X is a continuous uniform R. V. on the interval [0, 1]. Find the PDF of R. V. Y.</div><div class="exp">X가 0~1 균등이면 Y = X²의 PDF는?</div></div>
+<div class="sol"><div class="solh">풀이</div>0~1에서 X²은 증가만 하니 공식을 쓸 수 있다. <span class="eq">h(y) = √y</span>, <span class="eq">h′(y) = <span class="f"><i>1</i><i>2√y</i></span></span><br><span class="eq">f<sub>Y</sub>(y) = 1·<span class="f"><i>1</i><i>2√y</i></span> = <span class="f"><i>1</i><i>2√y</i></span></span>, 0 &lt; y ≤ 1. 3장 5쪽 예제 3.3의 PDF가 여기서 나온 것이다.</div>
+<div class="note"><b>필기</b> y = g(x)와 x = h(y) = g⁻¹(y)가 y = x에 대칭인 그림, CDF로 유도, 빈 쪽에 4.6 풀이와 넓이 1 확인. 맞다.</div>
+<div class="exam"><b>쓰기 전에 확인</b> X의 범위 안에서 정말 단조인가? X가 −1~1이면 X²은 단조가 아니라서 이 공식을 못 쓰고, 4쪽의 두 단계로 가야 한다.</div>
+<div class="exam"><b>시험</b> 2026 중간 4번 Y = e<sup>X</sup>가 이 공식 문제다. h(y) = ln y, h′ = 1/y.</div>
+<h2 id="s7">7쪽<small>Functions of Two Random Variables — 두 변수의 함수</small></h2>
+<div class="row"><div class="orig">The two-step procedure that first calculate the CDF and then differentiates to obtain PDF also applies to functions of more than one R. V.</div><div class="exp">변수가 둘이어도 CDF → 미분은 그대로다. CDF를 구할 때 영역의 넓이(부피)를 재는 게 추가될 뿐이다.</div></div>
+<div class="row"><div class="orig">Ex 4.7 Two archers shoot at a target. The distance of each shot from the center is uniformly distributed from 0 to 1, independent of the other shot. What is the PDF of the distance of the losing shot from the center?</div><div class="exp">중심까지 거리가 각각 0~1 균등. 진 사람(더 먼 쪽) 거리의 PDF는?</div></div>
+<div class="sol"><div class="solh">풀이</div>L = 최댓값. "최댓값이 l 이하" = "<b>둘 다</b> l 이하".<br><span class="eq">F<sub>L</sub>(l) = P(M ≤ l)P(N ≤ l) = l<sup>2</sup></span> → <span class="eq">f<sub>L</sub>(l) = 2l</span>, 0 ≤ l ≤ 1</div>
+<div class="note"><b>필기</b> 같은 풀이. <span class="hand">둘 다 ≤ l!, Independent</span>. 맞다.</div>
+<div class="exam"><b>기출과 다른 점</b> 여기는 <b>거리</b>가 균등이고, 2018·2024·2026 기출은 <b>과녁의 위치</b>가 균등이다. 기출은 <span class="eq">F<sub>D</sub>(d) = d<sup>2</sup>/R<sup>2</sup></span> 부터 시작한다. 문제 문장을 확인해야 한다.</div>
+<div class="row"><div class="orig">Ex 4.9 Romeo and Juliet have a date at a given time, and each, independently, will be late by an amount of time that is exponentially distributed with parameter λ. What is the PDF of the difference between their times of arrival?</div><div class="exp">둘의 지각이 독립인 지수(λ). 도착 시각의 차 Z = X − Y의 PDF는?</div></div>
+<div class="sol"><div class="solh">풀이 (필기에 없음)</div>z ≥ 0일 때 <span class="eq">P(Z > z)</span> = "Y보다 X가 z 이상 늦음". Y가 온 뒤에도 X가 아직 안 왔을 확률은 1/2(대칭)이고, 그 뒤 z를 더 버틸 확률은 무기억성으로 <span class="eq">e<sup>−λz</sup></span>. 곱하면 <span class="eq"><span class="f"><i>1</i><i>2</i></span>e<sup>−λz</sup></span>.<br>미분해서 부호를 바꾸면 <span class="eq"><span class="f"><i>λ</i><i>2</i></span>e<sup>−λz</sup></span>. 음수 쪽은 대칭이므로<br><div class="eqb">f<sub>Z</sub>(z) = <span class="f"><i>λ</i><i>2</i></span>e<sup>−λ｜z｜</sup></div>가운데가 뾰족한 <b>양쪽 지수분포(라플라스)</b>다. 9쪽 예제 4.12와 같은 문제다.</div>
+<h2 id="s8">8쪽<small>Sum of Independent Random Variables — Convolution</small></h2>
+<div class="row"><div class="orig">Let Z = X + Y, where X and Y are independent discrete R. V.s with PMFs p<sub>X</sub> and p<sub>Y</sub>. Then p<sub>Z</sub>(z) = P(X + Y = z) = Σ<sub>∀x</sub> P(X = x, Y = z − x) = Σ<sub>∀x</sub> p<sub>X</sub>(x)p<sub>Y</sub>(z − x), which is called the convolution of the PMFs of X and Y.</div><div class="exp">합이 z가 되는 모든 조합을 더한다. X가 x면 Y는 z−x여야 한다. 주사위 둘의 합이 9인 확률을 (3,6), (4,5), (5,4), (6,3)으로 세던 것이 <b>합성곱(convolution)</b>이다.</div></div>
+<div class="row"><div class="orig">Suppose that X and Y are independent continuous R. V.s. P(Z ≤ z|X = x) = P(x + Y ≤ z) = P(Y ≤ z − x). By differentiating both sides, we have f<sub>Z|X</sub>(z|x) = f<sub>Y</sub>(z − x).</div><div class="exp">연속일 때. X = x를 알면 Z는 Y를 x만큼 옮긴 것이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">2변수 → 1변수! → 분리!</span>(독립이라 곱으로 쪼갬), <span class="hand">F<sub>Z|X</sub>, F<sub>Y</sub>(z−x)</span>, <span class="hand">f<sub>X+Y|X</sub>(x+y|x) = f<sub>Y</sub>(y)</span></div>
+<h2 id="s9">9쪽<small>합성곱 식과 예제 4.10, 4.12</small></h2>
+<div class="row"><div class="orig">f<sub>X,Z</sub>(x, z) = f<sub>X</sub>(x)f<sub>Z|X</sub>(z|x) = f<sub>X</sub>(x)f<sub>Y</sub>(z − x). Finally, f<sub>Z</sub>(z) = ∫<sub>−∞</sub><sup>∞</sup> f<sub>X</sub>(x)f<sub>Y</sub>(z − x)dx.</div><div class="exp">결합 PDF를 만들고 x를 적분해 없앤다. <b>이 식을 유도하라</b>는 문제가 2018 중간 5번 앞부분이다.</div></div>
+<div class="row"><div class="orig">Ex 4.10 Two R. V.s X and Y are independent and uniformly distributed in the interval [0, 1]. What is the PDF of Z = X + Y?</div><div class="exp">0~1 균등 두 개를 더하면?</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">f<sub>X</sub>(x) = 1</span> 은 0 ≤ x ≤ 1에서, <span class="eq">f<sub>Y</sub>(z−x) = 1</span> 은 z−1 ≤ x ≤ z에서. <b>두 구간이 겹치는 길이</b>가 답이다.<br>· 0 ≤ z ≤ 1: 겹침이 0~z → <span class="eq">f<sub>Z</sub>(z) = z</span><br>· 1 ≤ z ≤ 2: 겹침이 z−1~1 → <span class="eq">f<sub>Z</sub>(z) = 2 − z</span><br>· 나머지 0</div>
+<figure><svg viewBox="0 0 640 124" style="max-width:640px" role="img"><rect x="82" y="50" width="36.0" height="50" fill="#f8dd8e"/><rect x="82" y="50" width="60" height="50" fill="none" stroke="#2563b8" stroke-width="2"/><rect x="58.0" y="50" width="60" height="50" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 3"/><line x1="20" y1="100" x2="210" y2="100" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="82" y="116" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">0</text><text x="142" y="116" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">1</text><text x="115" y="30" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">z = 0.6: 겹친 길이 0.6</text><rect x="321.0" y="50" width="36.00000000000001" height="50" fill="#f8dd8e"/><rect x="297" y="50" width="60" height="50" fill="none" stroke="#2563b8" stroke-width="2"/><rect x="321.0" y="50" width="60" height="50" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 3"/><line x1="235" y1="100" x2="425" y2="100" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="297" y="116" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">0</text><text x="357" y="116" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">1</text><text x="330" y="30" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">z = 1.4: 겹친 길이 0.6</text><line x1="455" y1="100" x2="625" y2="100" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><polyline points="470,100 540,45 610,100" fill="none" stroke="#2f7d4a" stroke-width="2.5"/><text x="470" y="116" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">0</text><text x="540" y="116" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">1</text><text x="610" y="116" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">2</text><text x="540" y="30" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">결과: 삼각형</text></svg><figcaption>파란 상자(X)는 고정, 빨간 점선 상자(뒤집은 Y)가 왼쪽에서 오른쪽으로 지나간다.</figcaption></figure>
+<div class="note"><b>필기</b> 상자가 지나가는 그림과 표 <span class="hand">z&lt;0: 0, 0≤z≤1: z, 1≤z≤2: 2−z, z≥3: 0</span>, 삼각형 그래프(넓이 1)</div>
+<div class="only"><b>필기·자료 바로잡기</b> 마지막 줄은 z ≥ 3이 아니라 <b>z ≥ 2</b>부터 0이다. 합의 최댓값이 2다. 그래프는 맞게 그렸다.</div>
+<div class="row"><div class="orig">Ex 4.12 Two R. V.s X and Y are independent and exponentially distributed with parameter λ. What is the PDF of Z = X − Y?</div><div class="exp">독립인 지수(λ) 둘의 차.</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">X − Y = z</span> 면 Y = x − z이므로 <span class="eq">f<sub>Z</sub>(z) = ∫f<sub>X</sub>(x)f<sub>Y</sub>(x−z)dx</span>. 둘 다 0 이상이어야 하니 x ≥ 0이고 x ≥ z.<br>z ≥ 0: <span class="eq">∫<sub>z</sub><sup>∞</sup>λe<sup>−λx</sup>·λe<sup>−λ(x−z)</sup>dx = λ<sup>2</sup>e<sup>λz</sup>∫<sub>z</sub><sup>∞</sup>e<sup>−2λx</sup>dx = λ<sup>2</sup>e<sup>λz</sup>·<span class="f"><i>e<sup>−2λz</sup></i><i>2λ</i></span> = <span class="f"><i>λ</i><i>2</i></span>e<sup>−λz</sup></span><br>z &lt; 0: 대칭으로 <span class="eq"><span class="f"><i>λ</i><i>2</i></span>e<sup>λz</sup></span>. 합쳐서 <span class="eq"><span class="f"><i>λ</i><i>2</i></span>e<sup>−λ｜z｜</sup></span></div>
+<div class="note"><b>필기</b> <span class="hand">Y = X − Z, f<sub>Z</sub>(z) = ∫f<sub>X</sub>(x)f<sub>Y</sub>(x−z)dx</span>, 균등분포 버전을 먼저 풀어 봄(−1~1 삼각형), 지수분포는 <span class="eq">∫<sub>0</sub><sup>∞</sup>λ<sup>2</sup>e<sup>−λ(2x+z)</sup>dx</span> 까지 쓰고 멈춤</div>
+<div class="fig"><b>덧붙임</b> 멈춘 적분을 끝내면 <span class="eq">λ<sup>2</sup>e<sup>−λz</sup>·<span class="f"><i>1</i><i>2λ</i></span> = <span class="f"><i>λ</i><i>2</i></span>e<sup>−λz</sup></span> 로 답과 같다. 겹치는 부분의 시작점을 0으로 옮겨 적은 것이라 위 풀이와 식 모양만 다르다.</div>
+<h2 id="s10">10쪽<small>Graphical Calculation of Convolutions — 그림으로 합성곱</small></h2>
+<div class="row"><div class="orig">Consider two PDFs f<sub>X</sub>(t) and f<sub>Y</sub>(t). For a fixed value of z, the graphical evaluation of the convolution is as follows: f<sub>Z</sub>(z) = ∫<sub>−∞</sub><sup>∞</sup> f<sub>X</sub>(t)f<sub>Y</sub>(z − t)dt.</div><div class="exp"><b>① f<sub>Y</sub>를 좌우로 뒤집고 ② z만큼 오른쪽으로 민 다음 ③ f<sub>X</sub>와 곱해 ④ 넓이를 잰다.</b> z를 바꿔 가며 겹치는 모양이 달라질 때마다 경우를 나눈다. 신호및시스템의 합성곱과 같은 것이다.</div></div>
+<div class="note"><b>필기</b> 슬라이드의 t를 x로 고쳐 씀. 적분 문자는 뭐든 상관없다.</div>
+<h2 id="s11">11쪽<small>Correlation and Covariance — 상관과 공분산</small></h2>
+<div class="row"><div class="orig">The correlation of two R. V.s X and Y is defined by cor(X, Y) = E[XY] (= ΣΣ xy p<sub>X,Y</sub>(x, y) or ∫∫ xy f<sub>X,Y</sub>(x, y)dxdy).<br>If cor(X, Y) = E[X]E[Y], two R. V.s are uncorrelated. If cor(X, Y) = 0, two R. V.s are orthogonal.</div><div class="exp"><b>상관(correlation)</b> = 곱의 평균 E[XY]. 이게 평균의 곱과 같으면 <b>무상관(uncorrelated)</b>, 0이면 <b>직교(orthogonal)</b>.</div></div>
+<div class="row"><div class="orig">The covariance: cov(X, Y) = E[(X − E[X])(Y − E[Y])] = E[XY] − E[X]E[Y].</div><div class="exp"><b>공분산</b>: 둘이 <b>같은 방향으로 움직이면 +, 반대로 움직이면 −</b>. X가 평균보다 클 때 Y도 평균보다 크면 곱이 +가 되기 때문이다. 계산은 "곱의 평균 − 평균의 곱".</div></div>
+<div class="row"><div class="orig">cov(X, X) = var(X), cov(X, aY + b) = a · cov(X, Y), cov(X, Y + Z) = cov(X, Y) + cov(X, Z).</div><div class="exp">자기 자신과의 공분산이 분산. 상수 덧셈은 사라지고 곱은 빠져나온다. 분배도 된다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">상관관계, 이변수 E / 공분산 / 상수(E[X], E[Y]) / X=Y 대입</span>, 성질 세 개의 증명, 제목 옆 <span class="hand">indepen ⊂ uncorrelated</span></div>
+<div class="key"><b>정리</b> <b>독립이면 무상관이다. 무상관이라고 독립은 아니다.</b> 필기의 ⊂가 그 뜻이다. 공분산은 "직선으로 얽힌 정도"만 재기 때문에, 곡선으로 얽힌 관계는 못 잡는다.</div>
+<h2 id="s12">12쪽<small>Correlation Coefficient — 상관계수</small></h2>
+<div class="row"><div class="orig">Ex 4.13 The pair of R. V.s (X, Y) takes the values (1, 0), (0, 1), (−1, 0), and (0, −1), each with probability 1/4. Are these R. V.s uncorrelated and/or independent?</div><div class="exp">네 점에 1/4씩. 무상관인가? 독립인가?</div></div>
+<div class="sol"><div class="solh">풀이</div>XY는 네 점 모두에서 0 → <span class="eq">E[XY] = 0</span>. 대칭이라 <span class="eq">E[X] = E[Y] = 0</span>. 그래서 cov = 0, <b>무상관</b>.<br>하지만 <span class="eq">P(X=1, Y=1) = 0</span> 인데 <span class="eq">P(X=1)P(Y=1) = 1/16</span> → <b>독립 아님</b>. X = 1이면 Y는 반드시 0이다.</div>
+<div class="note"><b>필기</b> 네 점 그림, X·Y·XY의 PMF 표, 두 결론 모두 맞다. (uncorrelated를 unrelated로 적었는데 "무관하다"가 아니라 "무상관"이다. 이 예제에서 둘은 관련이 있다.)</div>
+<div class="row"><div class="orig">ρ(X, Y) = cov(X, Y)/√(var(X)var(Y)). The correlation coefficient is normalized in the sense that ρ(X, Y) ranges from −1 to 1.</div><div class="exp"><b>상관계수</b>: 공분산을 두 표준편차로 나눠 <b>−1 ~ 1</b>로 맞춘 것. 단위가 사라져 비교할 수 있다. ±1이면 완전한 직선 관계.</div></div>
+<div class="note"><b>필기</b> 산점도 그림에 <span class="hand">ρ&gt;0</span>(오른쪽 위), <span class="hand">ρ=0</span>(가운데), <span class="hand">ρ&lt;0</span>(왼쪽 아래)</div>
+<div class="only"><b>필기·자료 바로잡기</b> 산점도의 <b>위치</b>가 아니라 <b>기울어진 방향</b>이 부호를 정한다. 점들이 오른쪽 위로 뻗으면 ρ &gt; 0, 오른쪽 <b>아래</b>로 뻗으면 ρ &lt; 0. 왼쪽 아래에 모여 있다고 음수가 아니다. 전체를 평행이동해도 ρ는 안 변한다.</div>
+<div class="row"><div class="orig">Ex 4.14 Consider n independent tosses of a coin with probability of a head equal to p. Let X and Y be the number of heads and tails, respectively. Find the correlation coefficient ρ(X, Y).</div><div class="exp">앞면 수 X, 뒷면 수 Y의 상관계수는?</div></div>
+<div class="sol"><div class="solh">풀이</div>계산 전에 답이 보인다. <span class="eq">Y = n − X</span>, 기울기 −1인 직선이니 <b>ρ = −1</b>.<br>계산으로는 <span class="eq">cov(X, n−X) = −cov(X, X) = −var(X)</span>, <span class="eq">var(Y) = var(X)</span> → <span class="eq">ρ = <span class="f"><i>−var(X)</i><i>var(X)</i></span> = −1</span></div>
+<div class="note"><b>필기</b> E(HT)를 전개해 <span class="eq">cov = −np(1−p)</span> 를 구한 긴 풀이. 맞다. 11쪽의 성질을 쓰면 위처럼 한 줄이다.</div>
+<h2 id="s13">13쪽<small>Variance of the Sum of Random Variables — 합의 분산</small></h2>
+<div class="row"><div class="orig">If X<sub>1</sub>, ⋯, X<sub>n</sub> are R. V.s with finite variance, we have var(Σ<sub>i=1</sub><sup>n</sup> X<sub>i</sub>) = Σ<sub>i=1</sub><sup>n</sup> var(X<sub>i</sub>) + Σ<sub>{(i,j)｜i≠j}</sub> cov(X<sub>i</sub>, X<sub>j</sub>).</div><div class="exp">분산을 다 더하고, <b>서로 다른 모든 쌍의 공분산</b>을 더한다. (1,2)와 (2,1)을 둘 다 세므로 두 개일 때는 <span class="eq">var(X+Y) = var(X)+var(Y)+2cov(X,Y)</span>. 독립이면 공분산이 0이라 2장 공식이 된다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">합 분산 = 분산 합 + 공분산 합, 순서 고려함 → 2배 됨</span>, (X₁+⋯+Xₙ)²을 전개한 유도</div>
+<div class="row"><div class="orig">Ex 4.15 n people throw their hats in a box and then pick a hat at random. Find the variance of X, the number of people who pick their own hat.</div><div class="exp">모자 문제의 분산.</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">X<sub>i</sub></span>: 자기 모자면 1. <span class="eq">E[X<sub>i</sub>] = <span class="f"><i>1</i><i>n</i></span></span>, <span class="eq">var(X<sub>i</sub>) = <span class="f"><i>1</i><i>n</i></span>(1−<span class="f"><i>1</i><i>n</i></span>)</span><br><b>공분산</b>: <span class="eq">E[X<sub>i</sub>X<sub>j</sub>]</span> = 둘 다 자기 모자일 확률 = <span class="eq"><span class="f"><i>1</i><i>n</i></span>·<span class="f"><i>1</i><i>n−1</i></span></span> (한 명이 가져가면 n−1개가 남는다)<br><span class="eq">cov = <span class="f"><i>1</i><i>n(n−1)</i></span> − <span class="f"><i>1</i><i>n<sup>2</sup></i></span> = <span class="f"><i>1</i><i>n<sup>2</sup>(n−1)</i></span></span><br><div class="eqb">var(X) = n·<span class="f"><i>1</i><i>n</i></span>(1−<span class="f"><i>1</i><i>n</i></span>) + n(n−1)·<span class="f"><i>1</i><i>n<sup>2</sup>(n−1)</i></span> = 1 − <span class="f"><i>1</i><i>n</i></span> + <span class="f"><i>1</i><i>n</i></span> = 1</div></div>
+<div class="note"><b>필기</b> <span class="hand">cov = 1/n² − 1/n² = 0</span>, <span class="hand">V(X) = 1 − 1/n</span></div>
+<div class="only"><b>필기·자료 바로잡기</b> <b>답은 1 − 1/n이 아니라 1이다.</b> 필기는 <span class="eq">E[X<sub>i</sub>X<sub>j</sub>] = 1/n<sup>2</sup></span>, 즉 독립으로 놓았다. 모자를 다시 넣지 않으니 둘째 사람의 확률은 1/(n−1)이고, 공분산이 0이 아니다. 확인: n = 2면 결과가 0명 아니면 2명, 반반이라 분산이 정확히 1이다(1 − 1/2이 아니다). 1 − 1/n은 <b>다시 넣을 때</b>의 답이다.</div>
+<div class="exam"><b>시험</b> 이 차이를 통째로 물은 것이 <b>2022 중간 5번(20점)</b>이다. 필기대로 외우면 10점을 잃는다.</div>
+<h2 id="s14">14쪽<small>Law of Iterated Expectations — 반복 기댓값 법칙</small></h2>
+<div class="row"><div class="orig">Since E[X|Y = y] is a function of y, E[X|Y] is also a function of Y and its distribution is determined by the distribution of Y. We view the conditional expectation E[X|Y] as a random variable determined by Y.</div><div class="exp"><b>E[X|Y = y]는 숫자, E[X|Y]는 확률변수</b>다. "반을 알면 그 반의 평균"인데, 어느 반인지가 무작위면 그 평균도 무작위다.</div></div>
+<div class="row"><div class="orig">E[E[X|Y]] = Σ<sub>y</sub> E[X|Y = y]p<sub>Y</sub>(y) (Y discrete), ∫ E[X|Y = y]f<sub>Y</sub>(y)dy (Y continuous).<br>From the total expectation theorem, the law of iterated expectations E[E[X|Y]] = E[X] holds.</div><div class="exp"><b>반 평균들을 (반 크기로) 평균 내면 전체 평균.</b> 전체 기댓값 정리를 짧게 쓴 것이다.</div></div>
+<div class="row"><div class="orig">Ex 4.17 We break a stick of length l at a point chosen randomly and uniformly, and keep the piece that contains the left end of the stick. We then repeat this process once again. What is the expected length of the piece that we are left with?</div><div class="exp">길이 l인 막대를 무작위로 잘라 왼쪽을 갖고, 또 한 번 자른다. 남은 길이의 기댓값은?</div></div>
+<div class="sol"><div class="solh">풀이</div>첫 번째 뒤 길이 Y는 0~l 균등, <span class="eq">E[Y] = l/2</span>. Y를 알면 X는 0~Y 균등이라 <span class="eq">E[X|Y] = Y/2</span>.<br><span class="eq">E[X] = E[Y/2] = <span class="f"><i>l</i><i>4</i></span></span>. 적분이 필요 없다.</div>
+<div class="note"><b>필기</b> <span class="eq">∫<sub>0</sub><sup>l</sup><span class="f"><i>y</i><i>2</i></span>·<span class="f"><i>1</i><i>l</i></span>dy = l/4</span> 로 푼 풀이. 맞다. (y/2 옆에 Median이라고 적었는데 여기서 쓰는 건 <b>평균</b>이다. 균등분포라 중앙값과 같을 뿐이다.)</div>
+<h2 id="s15">15쪽<small>The Conditional Expectation as an Estimator — 추정기로 보기</small></h2>
+<div class="row"><div class="orig">If we view Y as an observation that provides information about X, it is natural to view the conditional expectation X̂ = E[X|Y] as an estimator of X given Y.</div><div class="exp">Y를 보고 X를 맞히려면? 가장 자연스러운 추측이 <b>조건부 평균 X̂ = E[X|Y]</b>. 8장의 LMS 추정기가 바로 이것이다.</div></div>
+<div class="row"><div class="orig">The estimation error X̃ = X̂ − X satisfies E[X̃|Y] = X̂ − X̂ = 0. E[X̃] = E[E[X̃|Y]] = 0 by the law of iterated expectations.</div><div class="exp"><b>오차의 평균은 0.</b> 한쪽으로 치우치지 않는다.</div></div>
+<div class="row"><div class="orig">E[X̂X̃] = E[E[X̂X̃|Y]] = E[X̂<sup>2</sup> − X̂E[X|Y]] = 0. The estimator X̂ is uncorrelated with the estimation error X̃: cov(X̃, X̂) = 0.</div><div class="exp">추정값과 오차는 무상관이다. 관련이 남아 있다면 그걸 이용해 더 잘 맞힐 수 있을 텐데, 이미 최선이라 남은 게 없다는 뜻이다. Y를 알면 X̂은 상수 취급이라 안쪽 기댓값 밖으로 나온다.</div></div>
+<div class="row"><div class="orig">Since X = X̂ + X̃, we have var(X) = var(X̂) + var(X̃).</div><div class="exp">전체 분산 = 설명된 분산 + 남은 오차의 분산.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 "X = X̂ + X̃"는 위의 정의(X̃ = X̂ − X)와 안 맞는다. <b>X = X̂ − X̃</b>가 맞다. 결론의 분산 식은 부호와 상관없이 같다.</div>
+<div class="note"><b>필기</b> <span class="hand">편차 / 평균 / 변량</span>, 빈 쪽에 E[X̃] = 0, E[X̃X̂] = 0 증명, <span class="hand">Var[X] = Var[X̂] − Var[X̃] + Cov[X̂, X̃]</span></div>
+<div class="only"><b>필기·자료 바로잡기</b> 빼기여도 분산은 <b>더해진다</b>: <span class="eq">var(X̂ − X̃) = var(X̂) + var(X̃) − 2cov(X̂, X̃)</span>. 공분산이 0이라 var(X̂) + var(X̃). 필기의 "− Var[X̃]"는 틀렸다.</div>
+<h2 id="s16">16쪽<small>Law of Total Variance — 전체 분산 법칙</small></h2>
+<div class="row"><div class="orig">var(X|Y) = E[(X − E[X|Y])<sup>2</sup>|Y] = E[X̃<sup>2</sup>|Y].<br>var(X̃) = E[X̃<sup>2</sup>] = E[E[X̃<sup>2</sup>|Y]] = E[var(X|Y)].<br>Finally, the law of total variance states that var(X) = var(X̃) + var(X̂) = E[var(X|Y)] + var(E[X|Y]).</div><div class="exp"><b>전체 분산 = (반 안에서 흩어진 정도의 평균) + (반 평균들끼리 흩어진 정도)</b>. 학생들 점수가 흩어진 이유는 같은 반 안에서도 차이가 나고, 반끼리도 차이가 나기 때문이다.</div></div>
+<div class="eqb">var(X) = E[var(X｜Y)] + var(E[X｜Y])</div>
+<div class="row"><div class="orig">Ex 4.17 (continued) What is the variance of the length of piece that we are left with?</div><div class="exp">막대 두 번 자르기의 분산은?</div></div>
+<div class="sol"><div class="solh">풀이</div>Y를 알면 X는 0~Y 균등: <span class="eq">E[X|Y] = <span class="f"><i>Y</i><i>2</i></span></span>, <span class="eq">var(X|Y) = <span class="f"><i>Y<sup>2</sup></i><i>12</i></span></span><br><span class="eq">E[Y] = <span class="f"><i>l</i><i>2</i></span></span>, <span class="eq">var(Y) = <span class="f"><i>l<sup>2</sup></i><i>12</i></span></span>, <span class="eq">E[Y<sup>2</sup>] = <span class="f"><i>l<sup>2</sup></i><i>12</i></span>+<span class="f"><i>l<sup>2</sup></i><i>4</i></span> = <span class="f"><i>l<sup>2</sup></i><i>3</i></span></span><br><div class="eqb">var(X) = <span class="f"><i>1</i><i>12</i></span>·<span class="f"><i>l<sup>2</sup></i><i>3</i></span> + <span class="f"><i>1</i><i>4</i></span>·<span class="f"><i>l<sup>2</sup></i><i>12</i></span> = <span class="f"><i>l<sup>2</sup></i><i>36</i></span> + <span class="f"><i>l<sup>2</sup></i><i>48</i></span> = <span class="f"><i>7l<sup>2</sup></i><i>144</i></span></div></div>
+<div class="note"><b>필기</b> 빈 쪽에 전체 분산 법칙 유도와 이 풀이 전체(7/144 l²). 맞다.</div>
+<div class="key"><b>이대로 쓴다</b> <b>4단계 틀</b>: ① 무엇을 알면 쉬워지나(Y) 정하기 ② E[X|Y], var(X|Y)를 Y의 식으로 ③ E[Y], var(Y), E[Y²] 구하기 ④ 두 법칙에 넣기. 기출이 매번 이 틀이다.</div>
+<div class="exam"><b>시험</b> 반복 기댓값 + 전체 분산: <b>2018 중간 6번, 2021 중간 5번, 2022 중간 6번, 2022 기말 4번, 2026 기말 1번</b>. 이 과목에서 가장 확실하게 나오는 유형 중 하나다.</div>
+<h2 id="s17">17쪽<small>Thank You</small></h2>
+<div class="row"><div class="orig">Thank You</div><div class="exp">4장 끝. 5장(극한 정리)은 강의자료 폴더에 없고, 다음은 6장이다.</div></div>
+<h2 id="e0">한 장 요약<small>시험 직전에 볼 것</small></h2>
+<div class="tw"><table><tr><th>할 일</th><th>쓰는 것</th></tr><tr><td>Y = g(X)의 PDF</td><td>CDF 구하고 미분. 단조면 <span class="eq">f<sub>X</sub>(h(y))｜h′(y)｜</span></td></tr><tr><td>X + Y의 PDF (독립)</td><td><span class="eq">∫f<sub>X</sub>(x)f<sub>Y</sub>(z−x)dx</span>, 겹치는 구간 그리기</td></tr><tr><td>공분산</td><td><span class="eq">E[XY] − E[X]E[Y]</span></td></tr><tr><td>상관계수</td><td>cov ÷ (두 표준편차의 곱), 직선이면 ±1</td></tr><tr><td>합의 분산</td><td>분산 합 + 모든 (i≠j) 쌍의 공분산</td></tr><tr><td>경우를 나눠 평균</td><td><span class="eq">E[X] = E[E[X｜Y]]</span></td></tr><tr><td>경우를 나눠 분산</td><td><span class="eq">E[var(X｜Y)] + var(E[X｜Y])</span></td></tr><tr><td>이항인데 p가 무작위</td><td><span class="eq">E[X｜P] = nP</span>, <span class="eq">var(X｜P) = nP(1−P)</span></td></tr></table></div>
+<h2 id="e1">기출 중 4장 문제<small>중간 2017~2026, 기말 2017~2026</small></h2>
+<h3>2018 중간 5번 — 독립인 두 변수의 합 (15점)</h3>
+<div class="sol"><div class="solh">풀이</div>앞부분은 8~9쪽 유도 그대로, 뒷부분은 예제 4.10. 답: <span class="eq">f<sub>Z</sub>(z) = z</span> (0~1), <span class="eq">2−z</span> (1~2), 0 (그 외)</div>
+<h3>2020 중간 6번 · 2017 기말 1번 — Z = Y/X (15·10점)</h3>
+<div class="sol"><div class="solh">풀이</div>X, Y가 독립인 0~1 균등이면 (X, Y)는 단위 정사각형에서 균등. <b>Y/X는 원점에서 그은 직선의 기울기</b>다. "기울기가 z 이하" = 직선 아래 넓이.<br>· 0 ≤ z ≤ 1: 밑변 1, 높이 z인 삼각형 → <span class="eq">F = z/2</span><br>· z &gt; 1: 직선 위쪽 삼각형이 밑변 1/z, 높이 1 → <span class="eq">F = 1 − <span class="f"><i>1</i><i>2z</i></span></span><br>미분: <span class="eq">f<sub>Z</sub>(z) = <span class="f"><i>1</i><i>2</i></span></span> (0 ≤ z ≤ 1), <span class="eq"><span class="f"><i>1</i><i>2z<sup>2</sup></i></span></span> (z &gt; 1)</div>
+<h3>2018 중간 6번 · 2022 중간 6번 — 앞면 확률이 균등인 동전 n번 (15·20점)</h3>
+<div class="sol"><div class="solh">풀이</div>P ~ 균등(0, 1). P를 알면 이항분포: <span class="eq">E[X|P] = nP</span>, <span class="eq">var(X|P) = nP(1−P)</span><br><span class="eq">E[P] = 1/2</span>, <span class="eq">E[P<sup>2</sup>] = 1/3</span>, <span class="eq">var(P) = 1/12</span><br><span class="eq">E[X] = nE[P] = <span class="f"><i>n</i><i>2</i></span></span><br><div class="eqb">var(X) = n(E[P]−E[P<sup>2</sup>]) + n<sup>2</sup>var(P) = <span class="f"><i>n</i><i>6</i></span> + <span class="f"><i>n<sup>2</sup></i><i>12</i></span> = <span class="f"><i>n(n+2)</i><i>12</i></span></div></div>
+<div class="fig"><b>눈여겨볼 점</b> 동전이 공정하다고 정해져 있으면 분산은 n/4다. n이 크면 n²/12가 훨씬 크다. 던지기의 운보다 <b>어떤 동전을 집었느냐</b>가 결과를 좌우한다.</div>
+<h3>2021 중간 5번 — 막대 자르기 변형 (25점)</h3>
+<div class="sol"><div class="solh">문제</div><span class="eq">f<sub>Y</sub>(y) = 2y/l<sup>2</sup></span> (0~l). 왼쪽 막대를 같은 모양의 분포로 다시 자른 것이 X. (a) 결합·주변 PDF (b) var(X)</div>
+<div class="sol"><div class="solh">풀이</div><b>(a)</b> 같은 분포인데 길이가 l 대신 y: <span class="eq">f<sub>X|Y</sub>(x|y) = 2x/y<sup>2</sup></span><br><span class="eq">f<sub>X,Y</sub> = <span class="f"><i>2y</i><i>l<sup>2</sup></i></span>·<span class="f"><i>2x</i><i>y<sup>2</sup></i></span> = <span class="f"><i>4x</i><i>l<sup>2</sup>y</i></span></span> (0 ≤ x ≤ y ≤ l), <span class="eq">f<sub>X</sub>(x) = ∫<sub>x</sub><sup>l</sup><span class="f"><i>4x</i><i>l<sup>2</sup>y</i></span>dy = <span class="f"><i>4x</i><i>l<sup>2</sup></i></span>ln<span class="f"><i>l</i><i>x</i></span></span><br><b>(b)</b> 이 분포의 평균은 길이의 2/3, 분산은 길이²/18: <span class="eq">E[Y] = <span class="f"><i>2l</i><i>3</i></span></span>, <span class="eq">E[Y<sup>2</sup>] = <span class="f"><i>l<sup>2</sup></i><i>2</i></span></span>, <span class="eq">var(Y) = <span class="f"><i>l<sup>2</sup></i><i>18</i></span></span><br><span class="eq">E[X|Y] = <span class="f"><i>2Y</i><i>3</i></span></span>, <span class="eq">var(X|Y) = <span class="f"><i>Y<sup>2</sup></i><i>18</i></span></span><br><div class="eqb">var(X) = <span class="f"><i>1</i><i>18</i></span>·<span class="f"><i>l<sup>2</sup></i><i>2</i></span> + <span class="f"><i>4</i><i>9</i></span>·<span class="f"><i>l<sup>2</sup></i><i>18</i></span> = <span class="f"><i>l<sup>2</sup></i><i>36</i></span> + <span class="f"><i>2l<sup>2</sup></i><i>81</i></span> = <span class="f"><i>17l<sup>2</sup></i><i>324</i></span></div></div>
+<h3>2026 중간 5번 (d) — 최솟값과 최댓값의 공분산 (8점)</h3>
+<div class="sol"><div class="solh">풀이</div>3장 부록에서 <span class="eq">E[X] = <span class="f"><i>8R</i><i>15</i></span></span> (가까운 쪽), <span class="eq">E[Y] = <span class="f"><i>4R</i><i>5</i></span></span> (먼 쪽).<br><b>E[XY]의 지름길</b>: 최솟값 × 최댓값 = 그냥 두 거리의 곱 <span class="eq">D<sub>A</sub>D<sub>B</sub></span>. 독립이니 <span class="eq">E[XY] = E[D]<sup>2</sup> = (<span class="f"><i>2R</i><i>3</i></span>)<sup>2</sup> = <span class="f"><i>4R<sup>2</sup></i><i>9</i></span></span><br><div class="eqb">cov = <span class="f"><i>4R<sup>2</sup></i><i>9</i></span> − <span class="f"><i>8R</i><i>15</i></span>·<span class="f"><i>4R</i><i>5</i></span> = <span class="f"><i>4R<sup>2</sup></i><i>225</i></span></div>양수다. 가까운 쪽이 멀면 먼 쪽은 더 멀 수밖에 없으니까.</div>
+<h3>2024 기말 1번 — 양궁, 거리 차이의 평균 (20점)</h3>
+<div class="sol"><div class="solh">풀이</div>2018 중간 4번과 같다. <span class="eq">E[D] = <span class="f"><i>4R</i><i>5</i></span> − <span class="f"><i>8R</i><i>15</i></span> = <span class="f"><i>4R</i><i>15</i></span></span></div>
+<div class="only"><b>필기·자료 바로잡기</b> 2024 기말 손글씨 답안도 <b>92R/315</b>로 적혀 있는데 틀렸다. 2018 답안과 똑같이 U, V의 결합 PDF를 주변 PDF의 곱으로 놓은 실수다. 위 2026 교수님 답안의 E[X], E[Y]를 빼면 4R/15가 바로 나온다.</div>
+<h3>2017 기말 2번 — 모멘트로 상관계수 (10점)</h3>
+<div class="sol"><div class="solh">문제</div><span class="eq">E[X]=0, E[X<sup>2</sup>]=1, E[X<sup>3</sup>]=−1, E[X<sup>4</sup>]=2</span>, <span class="eq">Y = a+bX+cX<sup>2</sup></span>. ρ(X, Y)</div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">cov(X,Y) = b·var(X) + c·cov(X,X<sup>2</sup>) = b + c(E[X<sup>3</sup>]−0) = b − c</span><br><span class="eq">var(Y) = b<sup>2</sup>var(X) + c<sup>2</sup>var(X<sup>2</sup>) + 2bc·cov(X,X<sup>2</sup>) = b<sup>2</sup> + c<sup>2</sup>(2−1) − 2bc = (b−c)<sup>2</sup></span><br><span class="eq">ρ = <span class="f"><i>b−c</i><i>｜b−c｜</i></span></span>: b &gt; c면 <b>1</b>, b &lt; c면 <b>−1</b>. b = c면 var(Y) = 0이라 정의되지 않는다.</div>
+<h3>2022 기말 4번 — 배터리 두 종류 (20점)</h3>
+<div class="sol"><div class="solh">문제</div>λ₁ = 2, λ₂ = 3인 지수 수명 배터리를 반반으로 골라 장착. (a) E[X], P(X&gt;t) (b) var(X)</div>
+<div class="sol"><div class="solh">풀이</div><b>(a)</b> <span class="eq">E[X] = <span class="f"><i>1</i><i>2</i></span>·<span class="f"><i>1</i><i>2</i></span> + <span class="f"><i>1</i><i>2</i></span>·<span class="f"><i>1</i><i>3</i></span> = <span class="f"><i>5</i><i>12</i></span></span>, <span class="eq">P(X>t) = <span class="f"><i>1</i><i>2</i></span>(e<sup>−2t</sup>+e<sup>−3t</sup>)</span><br><b>(b)</b> 전체 분산 법칙: <span class="eq">E[var] = <span class="f"><i>1</i><i>2</i></span>(<span class="f"><i>1</i><i>4</i></span>+<span class="f"><i>1</i><i>9</i></span>) = <span class="f"><i>13</i><i>72</i></span></span>, <span class="eq">var(E) = (<span class="f"><i>1/2−1/3</i><i>2</i></span>)<sup>2</sup> = <span class="f"><i>1</i><i>144</i></span></span><br>합 <span class="eq"><span class="f"><i>26+1</i><i>144</i></span> = <span class="f"><i>27</i><i>144</i></span> = <span class="f"><i>3</i><i>16</i></span></span></div>
+<h3>2026 기말 1번 — 품질이 무작위인 센서 (25점)</h3>
+<div class="sol"><div class="solh">문제</div>Q ~ 균등[1, 2], Q = q면 X는 지수(q). (a) E[X|Q=q], var[X|Q=q], E[X] (b) var(X)</div>
+<div class="sol"><div class="solh">풀이</div><b>(a)</b> <span class="eq">E[X|q] = <span class="f"><i>1</i><i>q</i></span></span>, <span class="eq">var(X|q) = <span class="f"><i>1</i><i>q<sup>2</sup></i></span></span>, <span class="eq">E[X] = ∫<sub>1</sub><sup>2</sup><span class="f"><i>1</i><i>q</i></span>dq = ln2</span><br><b>(b)</b> <span class="eq">E[1/Q<sup>2</sup>] = ∫<sub>1</sub><sup>2</sup>q<sup>−2</sup>dq = <span class="f"><i>1</i><i>2</i></span></span><br><span class="eq">E[var] = <span class="f"><i>1</i><i>2</i></span></span>, <span class="eq">var(E) = E[1/Q<sup>2</sup>] − (ln2)<sup>2</sup> = <span class="f"><i>1</i><i>2</i></span> − (ln2)<sup>2</sup></span><br><div class="eqb">var(X) = 1 − (ln2)<sup>2</sup> ≈ 0.520</div></div>
+<div class="exam"><b>주의</b> (a)에서 1/q, 1/q²을 <b>적분으로 유도</b>해 보이는 것이 교수님 답안의 방식이다. "지수분포니까"로만 쓰지 말고 부분적분을 한 줄이라도 쓴다.</div>
+<h3>2020 기말 3번 — max(X, Y)의 평균 (20점)</h3>
+<div class="sol"><div class="solh">풀이</div>X, Y가 독립인 지수(λ<sub>X</sub>), 지수(λ<sub>Y</sub>). <b>max + min = X + Y</b> 이므로<br><div class="eqb">E[max] = <span class="f"><i>1</i><i>λ<sub>X</sub></i></span> + <span class="f"><i>1</i><i>λ<sub>Y</sub></i></span> − <span class="f"><i>1</i><i>λ<sub>X</sub>+λ<sub>Y</sub></i></span></div>min이 지수(λ<sub>X</sub>+λ<sub>Y</sub>)라는 것만 보이면 된다: <span class="eq">P(min>t) = e<sup>−λ<sub>X</sub>t</sup>e<sup>−λ<sub>Y</sub>t</sup></span>.<br>답안지의 <span class="eq"><span class="f"><i>1</i><i>λ<sub>X</sub>+λ<sub>Y</sub></i></span>(1+<span class="f"><i>λ<sub>X</sub></i><i>λ<sub>Y</sub></i></span>+<span class="f"><i>λ<sub>Y</sub></i><i>λ<sub>X</sub></i></span>)</span> 와 같은 값이다. 그쪽은 "첫 번째가 끝난 뒤 무기억성으로 남은 하나를 기다린다"로 푼 것이다.</div>
+<h2 id="e2">4장 과제 4문제<small>교재 4장 연습문제</small></h2>
+<div class="sol"><div class="solh">4번 — 열차 대기 시간 (예제 3.14의 일반형)</div>X = 7:10부터 도착까지의 시간(분, 0~20). X ≤ 5면 Y = 5−X, 아니면 Y = 20−X.<br>0 ≤ y ≤ 5: <span class="eq">F<sub>Y</sub> = F<sub>X</sub>(5)−F<sub>X</sub>(5−y) + 1 − F<sub>X</sub>(20−y)</span> → <span class="eq">f<sub>Y</sub> = f<sub>X</sub>(5−y)+f<sub>X</sub>(20−y)</span><br>5 &lt; y ≤ 15: <span class="eq">F<sub>Y</sub> = F<sub>X</sub>(5) + 1 − F<sub>X</sub>(20−y)</span> → <span class="eq">f<sub>Y</sub> = f<sub>X</sub>(20−y)</span><br>2019 중간 5번이 시각만 바꾼 문제다.</div>
+<div class="sol"><div class="solh">13번 — 대칭인 PDF의 X − Y</div>PDF가 가운데 (a+b)/2에 대칭이면 <span class="eq">Y′ = a+b−Y</span> 도 Y와 같은 분포다. <span class="eq">X−Y = X+Y′−(a+b)</span> 이므로 <span class="eq">f<sub>X−Y</sub>(w) = f<sub>X+Y</sub>(w+a+b)</span>. X+Y의 그래프를 왼쪽으로 a+b만큼 옮기면 끝.</div>
+<div class="sol"><div class="solh">18번 — R = W+X, S = X+Y, T = Y+Z (평균 0, 분산 1, 서로 무상관)</div><span class="eq">cov(R,S) = cov(X,X) = 1</span> (공통인 X만 남는다), <span class="eq">var(R)=var(S)=2</span> → <span class="eq">ρ(R,S) = <span class="f"><i>1</i><i>2</i></span></span>. R과 T는 공통이 없어서 <span class="eq">ρ(R,T) = 0</span>.</div>
+<div class="sol"><div class="solh">24번 — 은퇴한 교수</div>출근 시각 Y는 9시부터 0~4시간 균등, 일하는 시간 X는 평균 5−Y인 지수.<br>(a) <span class="eq">E[X] = E[5−Y] = 5−2 = 3</span>시간　(b) <span class="eq">E[Y+X] = 2+3 = 5</span> → <b>오후 2시</b><br>(c) 학생은 9~17시(0~8) 균등하게 와서, 교수가 있으면 평균 0.5시간을 쓴다. 만날 확률은 <span class="eq"><span class="f"><i>1</i><i>8</i></span>E[min(X, 8−Y)]</span>:<br><div class="eqb">P = <span class="f"><i>1</i><i>32</i></span>∫<sub>0</sub><sup>4</sup>(5−y)(1−e<sup>−(8−y)/(5−y)</sup>)dy ≈ 0.320</div>학생과 보내는 시간의 평균 약 0.16시간(9.6분), 퇴근은 평균 <b>5.16시간 뒤, 약 오후 2시 10분</b>.</div>
+<div class="fig"><b>24번(c) 숫자</b> 폴더의 과제 풀이는 적분식에서 끝나 있어서 수치로 계산했다. 40만 번 모의실험도 0.160시간, 5.16시간으로 맞는다.</div>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.4 강의자료 17쪽, 손글씨는 같은 자료에 필기한 수강생 노트(빈 쪽 풀이까지 25쪽)에서 옮겼다. 강의 녹음이 없어서 교수님 육성은 없다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 필기: 4쪽 f<sub>X</sub>(g(x)), 5쪽 a 부호 방향과 4.4, 9쪽 z ≥ 3, 12쪽 ρ &lt; 0 그림, <b>13쪽 모자 분산(1−1/n → 1)</b>, 15쪽 분산의 부호. 슬라이드: 15쪽 X = X̂ + X̃. 기출 답안: 2024 기말 1번(92R/315 → 4R/15).</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
